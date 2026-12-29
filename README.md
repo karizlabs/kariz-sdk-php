@@ -1,4 +1,4 @@
-# `karizlabs/kariz-sdk-php`
+# kariz-sdk-php
 
 The official KARIZ Queue client for PHP. Publish messages, run workers, manage queues, and inspect or redrive dead letters.
 
@@ -11,7 +11,7 @@ The official KARIZ Queue client for PHP. Publish messages, run workers, manage q
 
 ```bash
 pecl install grpc   # then add "extension=grpc" to php.ini
-composer require karizlabs/kariz-sdk-php
+composer require kariz/sdk
 ```
 
 ## Quick start

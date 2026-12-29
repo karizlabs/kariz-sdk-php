@@ -1,5 +1,5 @@
 {
-    "name": "karizlabs/kariz-sdk-php",
+    "name": "kariz/sdk",
     "description": "Official PHP SDK for KARIZ Queue",
     "type": "library",
     "license": "Apache-2.0",
