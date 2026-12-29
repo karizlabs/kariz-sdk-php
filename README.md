@@ -48,15 +48,6 @@ Create an API key and configure its permissions in the KARIZ platform, then pass
 | Create a queue | `queue:create` |
 | Manage queues and dead letters | `queue:manage` |
 
-```php
-// Explicit key:
-$kariz = new Kariz('YOUR_KARIZ_API_KEY');
-
-// Or from environment (KARIZ_API_KEY), with optional endpoint override
-// (KARIZ_URL, then KARIZ_QUEUE_URL, then kariz.net:443):
-$kariz = new Kariz();
-```
-
 ## Publishing messages
 
 `send()` accepts arrays/objects (encoded as JSON) or strings (text):
@@ -164,22 +155,6 @@ echo $dead->body;
 $queue->redrive(['order-42']); // Or: $queue->redrive(['all' => true]); / $queue->redriveAll();
 ```
 
-## Result types
-
-Public results are plain PHP objects (not protobuf classes), with `public readonly` properties and matching getters. Timestamps (`createdAt`, `deadLetteredAt`, `leaseUntil`) are `DateTimeImmutable` in UTC.
-
-| Method | Returns |
-| --- | --- |
-| `send()` | `Kariz\SendResult` (`messageId`, `duplicate`) |
-| `info()` | `Kariz\QueueStats` (`name`, `status`, `maxAttempts`, `visibilityTimeoutSeconds`, `createdAt`, `ready`, `delayed`, `inFlight`, `deadLettered`) |
-| `update()` / `queues()` | `Kariz\QueueInfo` (`name`, `status`, `maxAttempts`, `visibilityTimeoutSeconds`, `createdAt`) |
-| `deadLetters()` | `Kariz\DeadLetter` |
-| `deadLetter()` | `Kariz\DeadLetterWithData` (extends `Kariz\DeadLetter`, adds `data`, `body`) |
-| `extendLease()` | `Kariz\LeaseResult` (`accepted`, `leaseUntil`) |
-| `ack()` / `nack()` / `redrive()` | `string` / `bool` / `int` |
-
-`Message` in a consumer exposes `id`, `data`, `body`, `contentType`, `headers`, `attempt`, and `groupId`.
-
 ## Errors
 
 Errors throw `Kariz\KarizException` with an `errorCode`, such as `permission_denied`, `invalid_argument`, `already_exists`, `payload_too_large`, `unavailable`, or `timeout`.
@@ -193,21 +168,6 @@ try {
     echo $e->errorCode, ': ', $e->getMessage(), PHP_EOL;
 }
 ```
-
-## Development
-
-```bash
-composer install
-composer run lint
-composer test
-```
-
-The integration test requires a running KARIZ Queue endpoint and an API key:
-
-```bash
-KARIZ_TEST_URL=localhost:3002 KARIZ_TEST_KEY=your-key php tests/integration.php
-```
-
 ## License
 
 This package is licensed under the [Apache License, Version 2.0](./LICENSE).
