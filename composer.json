@@ -1,0 +1,43 @@
+{
+    "name": "karizlabs/kariz-sdk-php",
+    "description": "Official PHP SDK for KARIZ Queue",
+    "type": "library",
+    "license": "Apache-2.0",
+    "homepage": "https://kariz.net",
+    "keywords": ["kariz", "queue", "grpc", "sdk"],
+    "authors": [
+        {
+            "name": "KARIZ Labs",
+            "homepage": "https://kariz.net"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-grpc": "*",
+        "google/protobuf": "^3.21 || ^4.0",
+        "grpc/grpc": "^1.57"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kariz\\": "src/",
+            "Kariz\\Queue\\V1\\": "gen/Kariz/Queue/V1/",
+            "GPBMetadata\\": "gen/GPBMetadata/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kariz\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l"
+    },
+    "support": {
+        "source": "https://github.com/karizlabs/kariz-sdk-php",
+        "issues": "https://github.com/karizlabs/kariz-sdk-php/issues"
+    }
+}
