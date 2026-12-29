@@ -24,7 +24,7 @@ final class Consumer
         $autoAck = $options['autoAck'] ?? true;
         $maxMessages = (int) ($options['maxMessages'] ?? 0);
         $deadline = isset($options['maxSeconds']) ? microtime(true) + (float) $options['maxSeconds'] : INF;
-        $pollSeconds = (float) ($options['pollSeconds'] ?? 30);
+        $pollSeconds = (float) ($options['pollSeconds'] ?? 5);
         $onError = $options['onError'] ?? fn (\Throwable $error) => error_log('kariz: ' . $error->getMessage());
         $shouldStop = $options['shouldStop'] ?? fn (): bool => false;
         $processed = 0;
