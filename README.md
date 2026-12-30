@@ -175,4 +175,5 @@ This package is licensed under the [Apache License, Version 2.0](./LICENSE).
 ## Links
 
 - [KARIZ](https://kariz.net)
+- [Packagist package](https://packagist.org/packages/kariz/sdk)
 - [Source code](https://github.com/karizlabs/kariz-sdk-php)
